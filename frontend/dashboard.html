@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HabitPro | Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><i class="fa-solid fa-square-poll-vertical"></i> HabitPro</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="active"><i class="fa-solid fa-layer-group"></i> Dashboard</a></li>
+            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-circle-question"></i> About</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-paper-plane"></i> Contact</a></li>
+        </ul>
+        <a href="#" onclick="logout()" style="color: #ef4444; text-decoration: none; margin-top: auto; padding: 12px;"><i class="fa-solid fa-door-open"></i> Logout</a>
+    </aside>
+
+    <main class="main-viewport">
+        <header style="margin-bottom: 30px;">
+            <h1 style="margin:0">Welcome Back, Achiever</h1>
+            <p style="color:var(--text-low)">Track your daily rituals and build consistency.</p>
+        </header>
+
+        <div class="add-input-grp">
+            <input type="text" id="habitInput" placeholder="Add a new ritual (e.g., Morning Meditate)">
+            <button onclick="addNewHabit()" class="btn-plus">Add Ritual</button>
+        </div>
+        
+        <div class="card" style="margin-bottom: 30px; padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h4 style="margin: 0; color: var(--text-low);">Weekly Completion Goal</h4>
+        <span id="progressPercent" style="font-weight: bold; color: var(--accent);">0%</span>
+    </div>
+    <div style="width: 100%; height: 12px; background: #1e2532; border-radius: 10px; overflow: hidden;">
+        <div id="progressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.5s ease-in-out;"></div>
+    </div>
+    <p id="progressStatus" style="font-size: 0.8rem; color: var(--text-low); margin-top: 10px;">Add habits to start tracking!</p>
+</div>
+
+        <div class="dashboard-grid">
+            <div id="habitsContainer">
+                </div>
+            <div class="card">
+                <h3 style="margin-top:0">Streak Analytics</h3>
+                <div style="height: 300px;"><canvas id="habitChart"></canvas></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="js/habits.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

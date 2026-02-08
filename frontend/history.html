@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HabitPro | Detailed History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Table Styling for Detailed History */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .history-table th, .history-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .history-table th { color: var(--text-low); font-weight: 500; font-size: 0.8rem; }
+        .status-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+        .dot-done { background: var(--success); box-shadow: 0 0 8px var(--success); }
+        .dot-missed { background: #374151; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><i class="fa-solid fa-square-poll-vertical"></i> HabitPro</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fa-solid fa-layer-group"></i> Dashboard</a></li>
+            <li><a href="history.html" class="active"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-circle-question"></i> About</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-paper-plane"></i> Contact</a></li>
+        </ul>
+        <div class="theme-toggle" onclick="toggleTheme()" style="margin-top: auto; margin-bottom: 10px;">
+            <i class="fa-solid fa-circle-half-stroke"></i> Switch Theme
+        </div>
+    </aside>
+
+    <main class="main-viewport">
+        <header style="margin-bottom: 30px;">
+            <h1>Analytics & History</h1>
+            <p style="color:var(--text-low)">Deep dive into your weekly performance.</p>
+        </header>
+
+        <div id="summaryContainer" style="margin-bottom: 30px;"></div>
+
+        <div class="card" style="margin-bottom: 30px;">
+            <h3 style="margin-bottom:20px;">Day-wise Completion</h3>
+            <div id="dayWiseHistory" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 15px;"></div>
+        </div>
+
+        <div class="card">
+            <h3>Detailed Weekly Log</h3>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th style="text-align: left;">Habit Name</th>
+                        <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+                        <th>Streak</th>
+                    </tr>
+                </thead>
+                <tbody id="detailedTableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+        function initHistory() {
+            const habits = JSON.parse(localStorage.getItem('habitProData')) || [];
+            if(habits.length === 0) return;
+
+            renderSummary(habits);
+            renderDayGrid(habits);
+            renderDetailedTable(habits);
+        }
+
+        // Total Wins Card
+        function renderSummary(habits) {
+            const totalTicks = habits.reduce((acc, h) => acc + h.weekLog.filter(x => x).length, 0);
+            document.getElementById('summaryContainer').innerHTML = `
+                <div class="card" style="border-left: 5px solid var(--primary);">
+                    <h2 style="margin:0; color:var(--primary)">Total Wins: ${totalTicks} 🏆</h2>
+                </div>`;
+        }
+
+        // Day Grid (Day-wise total)
+        function renderDayGrid(habits) {
+            const counts = [0,0,0,0,0,0,0];
+            habits.forEach(h => h.weekLog.forEach((done, i) => { if(done) counts[i]++; }));
+            
+            document.getElementById('dayWiseHistory').innerHTML = dayNames.map((day, i) => `
+                <div style="text-align: center; background: #0f131a; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div style="color: var(--text-low); font-size: 0.7rem;">${day}</div>
+                    <div style="font-size: 1.2rem; font-weight: bold; color: var(--accent);">${counts[i]}</div>
+                </div>`).join('');
+        }
+
+        // Detailed Table (Habit vs Days)
+        function renderDetailedTable(habits) {
+            const tbody = document.getElementById('detailedTableBody');
+            tbody.innerHTML = habits.map(h => `
+                <tr>
+                    <td style="text-align: left; font-weight: 500;">${h.name}</td>
+                    ${h.weekLog.map(done => `<td><span class="status-dot ${done ? 'dot-done' : 'dot-missed'}"></span></td>`).join('')}
+                    <td style="color:var(--accent); font-weight:bold;">🔥 ${h.streak}</td>
+                </tr>
+            `).join('');
+        }
+        function renderDetailedTable(habits) {
+    const tbody = document.getElementById('detailedTableBody');
+    if (habits.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px; color:var(--text-low);">No habits to show</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = habits.map(h => `
+        <tr>
+            <td style="text-align: left; font-weight: 600; color: var(--text-high);">
+                <i class="fa-solid fa-bolt" style="color: var(--primary); margin-right: 10px;"></i>
+                ${h.name}
+            </td>
+            
+            ${h.weekLog.map(done => `
+                <td>
+                    ${done 
+                        ? '<i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 1.2rem;"></i>' 
+                        : '<i class="fa-solid fa-circle-xmark" style="color: #374151; font-size: 1.1rem;"></i>'}
+                </td>
+            `).join('')}
+            
+            <td style="color:var(--accent); font-weight:bold;">
+                🔥 ${h.streak}
+            </td>
+        </tr>
+    `).join('');
+}
+function renderSummary(habits) {
+    const totalTicks = habits.reduce((acc, h) => acc + h.weekLog.filter(x => x).length, 0);
+    
+    // Current date aur time nikalne ke liye
+    const now = new Date();
+    const lastUpdated = now.toLocaleDateString() + ' at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    document.getElementById('summaryContainer').innerHTML = `
+        <div class="card" style="border-left: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2 style="margin:0; color:var(--primary)">Total Wins: ${totalTicks} 🏆</h2>
+                <p style="margin:5px 0 0 0; color:var(--text-low); font-size: 0.85rem;">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Last synced: ${lastUpdated}
+                </p>
+            </div>
+            <div style="text-align: right;">
+                <span style="background: rgba(139, 92, 246, 0.1); color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">
+                    Active Week
+                </span>
+            </div>
+        </div>`;
+}
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initHistory();
+            if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-theme');
+        });
+    </script>
+</body>
+</html>

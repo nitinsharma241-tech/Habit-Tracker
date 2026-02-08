@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | HabitPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><i class="fa-solid fa-square-poll-vertical"></i> HabitPro</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fa-solid fa-layer-group"></i> Dashboard</a></li>
+            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-circle-question"></i> About</a></li>
+            <li><a href="contact.html" class="active"><i class="fa-solid fa-paper-plane"></i> Contact</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-viewport">
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h2>Contact Us</h2>
+            <p style="color: var(--text-low); margin-bottom: 25px;">Humein message bhejein, hum jald hi aap se sampark karenge.</p>
+            
+            <form onsubmit="alert('Message Bheja Gaya!'); return false;">
+                <label style="color:var(--text-low); display:block; margin-bottom:8px;">Full Name</label>
+                <input type="text" placeholder="Your Name" required style="margin-bottom:20px; width:100%;">
+                
+                <label style="color:var(--text-low); display:block; margin-bottom:8px;">Message</label>
+                <textarea style="width:100%; height:120px; background:#0f131a; border:1px solid var(--border); border-radius:12px; padding:15px; color:white; font-family:inherit;" placeholder="Aapka sujhaav ya sawal..."></textarea>
+                
+                <button type="submit" class="btn-plus" style="width:100%; margin-top:20px; height:50px;">Send Message</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

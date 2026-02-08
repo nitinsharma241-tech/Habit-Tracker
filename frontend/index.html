@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitPro | Welcome</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Landing Page Reset */
+        body { 
+            display: block; 
+            overflow-y: auto; 
+            height: auto; 
+            background: var(--bg-deep);
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links-container a {
+            color: var(--text-low);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links-container a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section Styling */
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 8%;
+            gap: 60px;
+            min-height: 85vh;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-text h2 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--text-high);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-low);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .hero-img-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-container { flex-direction: column; text-align: center; padding: 60px 5%; }
+            .hero-text p { margin: 0 auto 40px; }
+            .nav-links-container { display: flex; justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-square-poll-vertical"></i> HabitTracker
+        </div>
+        <div class="nav-links-container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            </div>
+    </nav>
+
+    <main class="hero-container">
+        <div class="hero-text">
+            <h2>Build Better <br><span style="color:var(--accent)">Habits,</span> <br>One Day at a Time.</h2>
+            <p>Track your progress, visualize your success, and stay consistent with our smart dashboard analytics.</p>
+            
+            <a href="login.html" class="btn-plus" style="text-decoration: none; padding: 18px 40px; font-size: 1.1rem; border-radius: 15px;">
+                Start Tracking Now <i class="fa-solid fa-arrow-right" style="margin-left:10px;"></i>
+            </a>
+        </div>
+
+        <div class="hero-img-box">
+            <img src="images/habit_image.png" alt="Habit Dashboard Illustration" 
+                 onerror="this.src='https://img.freepik.com/free-vector/data-extraction-concept-illustration_114360-4766.jpg'">
+        </div>
+    </main>
+
+</body>
+</html>
